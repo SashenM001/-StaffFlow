@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/StaffFlow.API/StaffFlow.API.csproj" />
+    <Project Path="src/StaffFlow.Application/StaffFlow.Application.csproj" />
+    <Project Path="src/StaffFlow.Domain/StaffFlow.Domain.csproj" />
+    <Project Path="src/StaffFlow.Infrastructure/StaffFlow.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/StaffFlow.Tests/StaffFlow.Tests.csproj" />
+  </Folder>
+</Solution>

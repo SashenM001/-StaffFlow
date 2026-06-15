@@ -1,0 +1,17 @@
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /app
+
+COPY *.sln ./
+COPY src/StaffFlow.Domain/*.csproj src/StaffFlow.Domain/
+COPY src/StaffFlow.Application/*.csproj src/StaffFlow.Application/
+COPY src/StaffFlow.Infrastructure/*.csproj src/StaffFlow.Infrastructure/
+COPY src/StaffFlow.API/*.csproj src/StaffFlow.API/
+RUN dotnet restore
+
+COPY src/ src/
+RUN dotnet publish src/StaffFlow.API -c Release -o /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:9.0
+WORKDIR /app
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "StaffFlow.API.dll"]
